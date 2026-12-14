@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adekoyejo Shobayo | AI Evaluation Specialist & Data Analyst</title>
+    <meta name="description" content="Portfolio of Adekoyejo Shobayo — AI Generalist, Data & Spreadsheet Analyst, Rubric Reviewer, and Multimodal Task Author.">
+    
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        navy: {
+                            900: '#0F172A',
+                            800: '#1E293B',
+                            700: '#334155',
+                        },
+                        emerald: {
+                            600: '#059669',
+                            500: '#10B981',
+                            400: '#34D399',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Subtle dot grid background for editorial data-precision aesthetic */
+        .bg-grid-pattern {
+            background-image: radial-gradient(rgba(15, 23, 42, 0.08) 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+        .dark .bg-grid-pattern {
+            background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+        /* Smooth transitions */
+        body, nav, section, div, button, a {
+            transition: background-color 0.2s ease, border-color 0.2s ease, color 0.15s ease, transform 0.2s ease;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-200 font-sans antialiased selection:bg-emerald-600 selection:text-white bg-grid-pattern">
+
+    <!-- Toast Notification for Clipboard Actions -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 pointer-events-none transition-all duration-300 flex items-center gap-3 bg-navy-900 dark:bg-slate-800 text-white px-4 py-3 rounded-xl shadow-xl border border-slate-700">
+        <span class="flex h-2.5 w-2.5 rounded-full bg-emerald-500"></span>
+        <span id="toast-message" class="text-sm font-medium">Copied koyeshobayo9@gmail.com to clipboard</span>
+    </div>
+
+    <!-- Sticky Top Navigation Bar -->
+    <header class="sticky top-0 z-40 w-full backdrop-blur-md bg-white/85 dark:bg-slate-950/85 border-b border-slate-200/80 dark:border-slate-800/80">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <!-- Brand Monogram / Name -->
+            <a href="#" class="flex items-center gap-2.5 group">
+                <div class="w-8 h-8 rounded-lg bg-navy-900 dark:bg-emerald-600 text-white font-mono font-bold text-sm flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
+                    AS
+                </div>
+                <span class="font-bold text-navy-900 dark:text-white tracking-tight text-sm sm:text-base">Adekoyejo Shobayo</span>
+            </a>
+
+            <!-- Desktop Navigation Links -->
+            <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600 dark:text-slate-300">
+                <a href="#approach" class="hover:text-emerald-600 dark:hover:text-emerald-400">Approach</a>
+                <a href="#case-studies" class="hover:text-emerald-600 dark:hover:text-emerald-400">Case Studies</a>
+                <a href="#skills" class="hover:text-emerald-600 dark:hover:text-emerald-400">Skills</a>
+                <a href="#experience" class="hover:text-emerald-600 dark:hover:text-emerald-400">Experience</a>
+                <a href="#contact" class="hover:text-emerald-600 dark:hover:text-emerald-400">Contact</a>
+            </nav>
+
+            <!-- Actions: Copy Email + Theme Toggle + Mobile Menu Button -->
+            <div class="flex items-center gap-2 sm:gap-3">
+                <button onclick="copyEmail()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono font-medium bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 dark:bg-emerald-950/60 dark:text-emerald-400 dark:border-emerald-800/70 dark:hover:bg-emerald-900/60 cursor-pointer" title="Copy Email Address">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"/></svg>
+                    <span>Copy Email</span>
+                </button>
+
+                <!-- Dark/Light Theme Toggle -->
+                <button id="theme-toggle" aria-label="Toggle Dark Mode" class="p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-800 cursor-pointer">
+                    <!-- Sun Icon (shown in dark mode) -->
+                    <svg id="sun-icon" class="w-4 h-4 hidden dark:block text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+                    <!-- Moon Icon (shown in light mode) -->
+                    <svg id="moon-icon" class="w-4 h-4 block dark:hidden text-navy-900" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+                </button>
+
+                <!-- Mobile Hamburger Button -->
+                <button id="mobile-menu-btn" aria-label="Open Navigation Menu" class="md:hidden p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-800">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 px-4 pt-2 pb-4 space-y-1">
+            <a href="#approach" onclick="closeMobileMenu()" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Approach</a>
+            <a href="#case-studies" onclick="closeMobileMenu()" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Case Studies</a>
+            <a href="#skills" onclick="closeMobileMenu()" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Skills</a>
+            <a href="#experience" onclick="closeMobileMenu()" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Experience</a>
+            <a href="#contact" onclick="closeMobileMenu()" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Contact</a>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <!-- 1. HERO SECTION -->
+        <section class="pt-12 pb-16 md:pt-20 md:pb-24 border-b border-slate-200/80 dark:border-slate-800/80">
+            <!-- Status Pill -->
+            <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs mb-6">
+                <span class="relative flex h-2.5 w-2.5">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-600"></span>
+                </span>
+                <span class="text-xs font-mono font-medium text-slate-700 dark:text-slate-300">
+                    Available 30+ hrs/week • Remote &amp; Async • Lagos, Nigeria (UTC+1) • macOS 15+ &amp; Windows
+                </span>
+            </div>
+
+            <!-- Name & Headline -->
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-navy-900 dark:text-white tracking-tight leading-tight mb-4">
+                Adekoyejo Shobayo
+            </h1>
+            <p class="text-lg sm:text-xl lg:text-2xl font-semibold text-emerald-700 dark:text-emerald-400 mb-6">
+                AI Generalist | Data &amp; Spreadsheet Analyst | Rubric Reviewer &amp; Multimodal Task Author
+            </p>
+
+            <!-- Concise Bio -->
+            <p class="max-w-3xl text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed mb-8">
+                B.Sc. Accounting graduate with 3+ years of experience across financial reconciliation, market data analysis, policy-driven operations, and AI training workflows. I turn messy spreadsheets, operational rules, and multi-step desktop workflows into verifiable ground truth.
+            </p>
+
+            <!-- Primary CTA Buttons -->
+            <div class="flex flex-wrap items-center gap-3 sm:gap-4 mb-14">
+                <button onclick="copyEmail()" class="inline-flex items-center gap-2.5 px-5 py-3 rounded-xl bg-navy-900 hover:bg-slate-800 dark:bg-emerald-600 dark:hover:bg-emerald-500 text-white font-medium text-sm shadow-sm cursor-pointer">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                    <span>Email: koyeshobayo9@gmail.com</span>
+                </button>
+                <a href="https://linkedin.com/in/adekoyejo-shobayo-33875423b" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2.5 px-5 py-3 rounded-xl bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-navy-900 dark:text-white border border-slate-300 dark:border-slate-700 font-medium text-sm shadow-xs">
+                    <svg class="w-4 h-4 text-[#0A66C2]" fill="currentColor" viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+                    <span>LinkedIn Profile</span>
+                    <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+                </a>
+            </div>
+
+            <!-- 4 Key Metric Cards -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <!-- Metric 1 -->
+                <div class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs">
+                    <div class="font-mono text-2xl sm:text-3xl font-bold text-emerald-600 dark:text-emerald-400 mb-1.5">
+                        25% &rarr; 35%
+                    </div>
+                    <p class="text-sm font-medium text-slate-700 dark:text-slate-300 leading-snug">
+                        Strategy Win-Rate Lift (100-Trade Back-Test at ~1:6 R:R)
+                    </p>
+                </div>
+                <!-- Metric 2 -->
+                <div class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs">
+                    <div class="font-mono text-2xl sm:text-3xl font-bold text-navy-900 dark:text-white mb-1.5">
+                        300+
+                    </div>
+                    <p class="text-sm font-medium text-slate-700 dark:text-slate-300 leading-snug">
+                        Financial Records Reviewed Weekly
+                    </p>
+                </div>
+                <!-- Metric 3 -->
+                <div class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs">
+                    <div class="font-mono text-2xl sm:text-3xl font-bold text-emerald-600 dark:text-emerald-400 mb-1.5">
+                        ~20%
+                    </div>
+                    <p class="text-sm font-medium text-slate-700 dark:text-slate-300 leading-snug">
+                        Discrepancy &amp; Anomaly Detection Rate
+                    </p>
+                </div>
+                <!-- Metric 4 -->
+                <div class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs">
+                    <div class="font-mono text-2xl sm:text-3xl font-bold text-navy-900 dark:text-white mb-1.5">
+                        30+ hrs
+                    </div>
+                    <p class="text-sm font-medium text-slate-700 dark:text-slate-300 leading-snug">
+                        Weekly Remote &amp; Asynchronous Availability
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. APPROACH TO AI EVALUATION & GROUND TRUTH -->
+        <section id="approach" class="py-16 md:py-24 border-b border-slate-200/80 dark:border-slate-800/80 scroll-mt-16">
+            <div class="mb-10">
+                <span class="font-mono text-xs font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Methodology &amp; Quality Rigor</span>
+                <h2 class="text-2xl sm:text-3xl font-bold text-navy-900 dark:text-white mt-1">
+                    Approach to AI Evaluation &amp; Ground Truth
+                </h2>
+                <p class="text-slate-600 dark:text-slate-400 mt-2 max-w-2xl">
+                    Five core engineering and auditing principles applied to model evaluation, rubric authoring, and multi-application trajectories.
+                </p>
+            </div>
+
+            <!-- 5 Methodology Pillars Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 mb-12">
+                <!-- Pillar 1 -->
+                <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs hover:border-emerald-500/50">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="font-mono text-xs font-semibold px-2.5 py-1 rounded-md bg-emerald-50 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-400">01 // VERIFICATION</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-navy-900 dark:text-white mb-2">Evidence First</h3>
+                    <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                        Every judgment is checked against source data (underlying spreadsheets, documents, or records) rather than an expected answer, catching hallucinations and unsupported claims at the source.
+                    </p>
+                </div>
+
+                <!-- Pillar 2 -->
+                <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs hover:border-emerald-500/50">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="font-mono text-xs font-semibold px-2.5 py-1 rounded-md bg-emerald-50 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-400">02 // INTER-RATER CLARITY</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-navy-900 dark:text-white mb-2">Rubrics Anyone Can Apply</h3>
+                    <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                        Objective, unambiguous evaluation criteria so different reviewers reach the same score and trace exactly where a model or agent went wrong.
+                    </p>
+                </div>
+
+                <!-- Pillar 3 -->
+                <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs hover:border-emerald-500/50">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="font-mono text-xs font-semibold px-2.5 py-1 rounded-md bg-emerald-50 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-400">03 // ROBUSTNESS</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-navy-900 dark:text-white mb-2">Deliberate Failure Cases</h3>
+                    <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                        Contrastive examples, validation checks, and edge-case inputs built on purpose to test robustness across spreadsheet logic, web/DOM elements, Python/SQL tasks, and structured documents.
+                    </p>
+                </div>
+
+                <!-- Pillar 4 -->
+                <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs hover:border-emerald-500/50">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="font-mono text-xs font-semibold px-2.5 py-1 rounded-md bg-emerald-50 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-400">04 // MULTIMODAL</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-navy-900 dark:text-white mb-2">Clear, Narrated Trajectories</h3>
+                    <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                        Step-by-step desktop workflows recorded with spoken explanations of screen elements, inputs, and decision logic, maintaining clean file lineage and PII removal.
+                    </p>
+                </div>
+
+                <!-- Pillar 5 -->
+                <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs hover:border-emerald-500/50 md:col-span-2 lg:col-span-2">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="font-mono text-xs font-semibold px-2.5 py-1 rounded-md bg-emerald-50 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-400">05 // GOVERNANCE &amp; COMPLIANCE</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-navy-900 dark:text-white mb-2">Policy-Faithful Execution</h3>
+                    <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                        Business and compliance rules applied consistently, escalating exceptions with written reasoning instead of guessing.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Interactive Sample Rubric & Ground-Truth Audit Viewer -->
+            <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+                <div class="p-5 sm:p-6 bg-slate-100/70 dark:bg-slate-800/50 border-b border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span class="w-2 h-2 rounded-full bg-emerald-600"></span>
+                            <h3 class="text-base sm:text-lg font-bold text-navy-900 dark:text-white">
+                                Sample Rubric &amp; Ground-Truth Audit Viewer
+                            </h3>
+                        </div>
+                        <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-0.5">
+                            Interactive artifact demonstrating acceptance criteria, failure-mode diagnosis, and deterministic verification logic.
+                        </p>
+                    </div>
+
+                    <!-- Rubric Toggle Buttons -->
+                    <div class="inline-flex rounded-xl bg-slate-200/80 dark:bg-slate-950 p-1 self-start sm:self-auto">
+                        <button id="rubric-btn-a" onclick="switchRubric('A')" class="px-3.5 py-1.5 rounded-lg text-xs font-mono font-semibold bg-white dark:bg-slate-800 text-navy-900 dark:text-white shadow-xs cursor-pointer">
+                            (A) Spreadsheet Edge-Case
+                        </button>
+                        <button id="rubric-btn-b" onclick="switchRubric('B')" class="px-3.5 py-1.5 rounded-lg text-xs font-mono font-semibold text-slate-600 dark:text-slate-400 hover:text-navy-900 dark:hover:text-white cursor-pointer">
+                            (B) Computer-Use &amp; PII
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Rubric Content Panel A -->
+                <div id="rubric-panel-a" class="p-5 sm:p-6 space-y-5">
+                    <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100 dark:border-slate-800">
+                        <span class="font-mono text-xs text-slate-500 dark:text-slate-400">TASK_ID: FIN-RECON-XLOOKUP-042</span>
+                        <span class="font-mono text-xs px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Environment: Excel / Google Sheets / pandas</span>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+                        <!-- Acceptance Criteria -->
+                        <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200/80 dark:border-slate-800">
+                            <h4 class="font-mono text-xs font-bold uppercase tracking-wider text-navy-900 dark:text-white mb-2.5">1. Acceptance Criteria</h4>
+                            <ul class="space-y-2 text-xs sm:text-sm text-slate-600 dark:text-slate-300">
+                                <li class="flex items-start gap-2">
+                                    <span class="text-emerald-600 font-bold mt-0.5">&check;</span>
+                                    <span>Join <code class="font-mono text-xs bg-slate-200/70 dark:bg-slate-800 px-1 rounded">Ledger_Raw</code> to <code class="font-mono text-xs bg-slate-200/70 dark:bg-slate-800 px-1 rounded">Bank_Receipts</code> via normalized <code class="font-mono text-xs bg-slate-200/70 dark:bg-slate-800 px-1 rounded">TRIM(UPPER(Txn_ID))</code>.</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="text-emerald-600 font-bold mt-0.5">&check;</span>
+                                    <span>Flag duplicate receipt references using <code class="font-mono text-xs bg-slate-200/70 dark:bg-slate-800 px-1 rounded">COUNTIF($B$2:$B$350, B2)&gt;1</code> before summing amounts.</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="text-emerald-600 font-bold mt-0.5">&check;</span>
+                                    <span>Isolate exact variance rows (<code class="font-mono text-xs bg-slate-200/70 dark:bg-slate-800 px-1 rounded">ABS(Ledger - Receipt) &gt; 0.01</code>) in an audit summary tab.</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- Failure-Mode Diagnosis -->
+                        <div class="p-4 rounded-xl bg-rose-50/50 dark:bg-rose-950/20 border border-rose-200/70 dark:border-rose-900/50">
+                            <h4 class="font-mono text-xs font-bold uppercase tracking-wider text-rose-700 dark:text-rose-400 mb-2.5">2. Failure-Mode Diagnosis (Contrastive Case)</h4>
+                            <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed mb-2">
+                                <strong>Observed Model Defect:</strong> Agent applied raw <code class="font-mono text-xs bg-rose-100 dark:bg-rose-900/50 px-1 rounded">VLOOKUP</code> without whitespace trimming, causing 14 valid receipts with trailing spaces to return <code class="font-mono text-xs">#N/A</code>, and double-counted 3 duplicate slips.
+                            </p>
+                            <p class="text-xs font-mono text-rose-700 dark:text-rose-400">
+                                Root Cause: Unsanitized join keys + missing cardinality check.
+                            </p>
+                        </div>
+
+                        <!-- Pass/Fail Verification Logic -->
+                        <div class="p-4 rounded-xl bg-emerald-50/50 dark:bg-emerald-950/20 border border-emerald-200/70 dark:border-emerald-900/50">
+                            <h4 class="font-mono text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400 mb-2.5">3. Pass/Fail Verification Logic</h4>
+                            <div class="font-mono text-xs bg-white dark:bg-slate-900 p-3 rounded-lg border border-emerald-200/80 dark:border-emerald-800/60 text-slate-800 dark:text-slate-200 space-y-1.5">
+                                <div><span class="text-emerald-600 font-bold">PASS:</span> Reconciled total == $148,920.50 AND Duplicate_Flag_Count == 3 AND Zero #N/A errors.</div>
+                                <div class="border-t border-slate-100 dark:border-slate-800 pt-1.5"><span class="text-rose-600 font-bold">FAIL:</span> Hardcoded summary values OR unflagged duplicate receipt IDs.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Rubric Content Panel B (Hidden by default) -->
+                <div id="rubric-panel-b" class="hidden p-5 sm:p-6 space-y-5">
+                    <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100 dark:border-slate-800">
+                        <span class="font-mono text-xs text-slate-500 dark:text-slate-400">TASK_ID: OS-TRAJ-MACOS-WIN-019</span>
+                        <span class="font-mono text-xs px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Environment: macOS 15+ / Windows Desktop + Browser</span>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+                        <!-- Acceptance Criteria -->
+                        <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200/80 dark:border-slate-800">
+                            <h4 class="font-mono text-xs font-bold uppercase tracking-wider text-navy-900 dark:text-white mb-2.5">1. Acceptance Criteria</h4>
+                            <ul class="space-y-2 text-xs sm:text-sm text-slate-600 dark:text-slate-300">
+                                <li class="flex items-start gap-2">
+                                    <span class="text-emerald-600 font-bold mt-0.5">&check;</span>
+                                    <span>Real-time spoken narration clearly states active window, UI element clicked, exact input string, and decision rationale before action execution.</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="text-emerald-600 font-bold mt-0.5">&check;</span>
+                                    <span>Deterministic file lineage preserved (<code class="font-mono text-xs bg-slate-200/70 dark:bg-slate-800 px-1 rounded">raw_export.csv</code> &rarr; <code class="font-mono text-xs bg-slate-200/70 dark:bg-slate-800 px-1 rounded">cleaned_v1.xlsx</code> &rarr; <code class="font-mono text-xs bg-slate-200/70 dark:bg-slate-800 px-1 rounded">final_report.docx</code>).</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="text-emerald-600 font-bold mt-0.5">&check;</span>
+                                    <span>100% synthetic identifiers used; zero personal emails, API keys, or local user paths visible on screen or in metadata.</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- Failure-Mode Diagnosis -->
+                        <div class="p-4 rounded-xl bg-rose-50/50 dark:bg-rose-950/20 border border-rose-200/70 dark:border-rose-900/50">
+                            <h4 class="font-mono text-xs font-bold uppercase tracking-wider text-rose-700 dark:text-rose-400 mb-2.5">2. Failure-Mode Diagnosis (Contrastive Case)</h4>
+                            <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed mb-2">
+                                <strong>Observed Defect:</strong> Trajectory switched from browser portal to spreadsheet via unannounced keyboard shortcut (<code class="font-mono text-xs bg-rose-100 dark:bg-rose-900/50 px-1 rounded">Cmd+Tab</code>) while browser bookmark bar displayed personal account email.
+                            </p>
+                            <p class="text-xs font-mono text-rose-700 dark:text-rose-400">
+                                Root Cause: Unnarrated state transition + PII hygiene violation.
+                            </p>
+                        </div>
+
+                        <!-- Pass/Fail Verification Logic -->
+                        <div class="p-4 rounded-xl bg-emerald-50/50 dark:bg-emerald-950/20 border border-emerald-200/70 dark:border-emerald-900/50">
+                            <h4 class="font-mono text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400 mb-2.5">3. Pass/Fail Verification Logic</h4>
+                            <div class="font-mono text-xs bg-white dark:bg-slate-900 p-3 rounded-lg border border-emerald-200/80 dark:border-emerald-800/60 text-slate-800 dark:text-slate-200 space-y-1.5">
+                                <div><span class="text-emerald-600 font-bold">PASS:</span> Clean profile workspace + Spoken intent precedes every UI click/shortcut + Checksum match on output artifacts.</div>
+                                <div class="border-t border-slate-100 dark:border-slate-800 pt-1.5"><span class="text-rose-600 font-bold">FAIL:</span> Any unmasked PII frame OR silent multi-step macro jump.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. SELECTED PROJECTS & ANALYTICAL CASE STUDIES -->
+        <section id="case-studies" class="py-16 md:py-24 border-b border-slate-200/80 dark:border-slate-800/80 scroll-mt-16">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+                <div>
+                    <span class="font-mono text-xs font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Verified Work Samples</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-navy-900 dark:text-white mt-1">
+                        Selected Projects &amp; Analytical Case Studies
+                    </h2>
+                </div>
+
+                <!-- Category Filter Pills -->
+                <div class="flex flex-wrap gap-2" id="project-filters">
+                    <button onclick="filterProjects('all')" data-filter="all" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-mono font-semibold bg-navy-900 text-white dark:bg-emerald-600 dark:text-white cursor-pointer">
+                        All
+                    </button>
+                    <button onclick="filterProjects('ai')" data-filter="ai" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-mono font-semibold bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-slate-300 cursor-pointer">
+                        AI &amp; Computer-Use
+                    </button>
+                    <button onclick="filterProjects('trading')" data-filter="trading" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-mono font-semibold bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-slate-300 cursor-pointer">
+                        Quantitative Trading
+                    </button>
+                    <button onclick="filterProjects('audit')" data-filter="audit" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-mono font-semibold bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-slate-300 cursor-pointer">
+                        Financial Audit
+                    </button>
+                </div>
+            </div>
+
+            <!-- Case Studies Grid -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6" id="projects-grid">
+                <!-- Project 1: AI & Computer-Use -->
+                <article data-category="ai" class="project-card flex flex-col justify-between bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs hover:shadow-md">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-4">
+                            <span class="font-mono text-xs font-semibold px-2.5 py-1 rounded-md bg-emerald-50 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-400">
+                                AI &amp; Computer-Use
+                            </span>
+                            <span class="font-mono text-xs text-slate-500 dark:text-slate-400">
+                                Oct 2026 &ndash; Present
+                            </span>
+                        </div>
+                        <h3 class="text-xl font-bold text-navy-900 dark:text-white mb-1.5">
+                            Computer-Use &amp; Spreadsheet Ground-Truth Trajectories
+                        </h3>
+                        <p class="font-mono text-xs font-medium text-slate-500 dark:text-slate-400 mb-4">
+                            Mercor • Remote
+                        </p>
+                        <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-6">
+                            Authored and narrated end-to-end multi-app workflows across Excel, Google Sheets, Apple Numbers, documents, Python/SQL data tools, and web interfaces with documented edge cases, PII removal, and first-pass QC compliance.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-slate-100 dark:border-slate-800 flex flex-wrap gap-1.5">
+                        <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">macOS 15+ &amp; Windows</span>
+                        <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Edge-Case Rubrics</span>
+                        <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">PII Hygiene</span>
+                        <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">1st-Pass QC</span>
+                    </div>
+                </article>
+
+                <!-- Project 2: Quantitative Trading -->
+                <article data-category="trading" class="project-card flex flex-col justify-between bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs hover:shadow-md">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-4">
+                            <span class="font-mono text-xs font-semibold px-2.5 py-1 rounded-md bg-blue-50 text-blue-700 dark:bg-blue-950/70 dark:text-blue-400">
+                                Quantitative Trading
+                            </span>
+                            <span class="font-mono text-xs text-slate-500 dark:text-slate-400">
+                                2023 &ndash; Present
+                            </span>
+                        </div>
+                        <h3 class="text-xl font-bold text-navy-900 dark:text-white mb-1.5">
+                            Rule-Based Trading Back-Test &amp; Error Audit
+                        </h3>
+                        <p class="font-mono text-xs font-medium text-slate-500 dark:text-slate-400 mb-4">
+                            Self-Directed • Lagos, Nigeria
+                        </p>
+                        <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-6">
+                            Audited 100 historical setups across Forex, commodities, crypto, and synthetic indices in Excel using pivot tables and charts segmented by setup, session, and rule compliance&mdash;isolating human execution errors from variance and lifting win rate from 25% to 35% at ~1:6 risk-to-reward across two net-profitable phases.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-slate-100 dark:border-slate-800 flex flex-wrap gap-1.5">
+                        <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">25% &rarr; 35% Win Rate</span>
+                        <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">~1:6 R:R</span>
+                        <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Pivot Tables</span>
+                        <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Python &amp; SQL</span>
+                    </div>
+                </article>
+
+                <!-- Project 3: Financial Audit -->
+                <article data-category="audit" class="project-card flex flex-col justify-between bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs hover:shadow-md">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-4">
+                            <span class="font-mono text-xs font-semibold px-2.5 py-1 rounded-md bg-amber-50 text-amber-700 dark:bg-amber-950/70 dark:text-amber-400">
+                                Financial Audit
+                            </span>
+                            <span class="font-mono text-xs text-slate-500 dark:text-slate-400">
+                                Mar 2024 &ndash; Feb 2025
+                            </span>
+                        </div>
+                        <h3 class="text-xl font-bold text-navy-900 dark:text-white mb-1.5">
+                            Bursary Record Reconciliation &amp; Anomaly Audit
+                        </h3>
+                        <p class="font-mono text-xs font-medium text-slate-500 dark:text-slate-400 mb-4">
+                            NYSC Nigeria • Bursary Department
+                        </p>
+                        <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-6">
+                            Verified 300+ weekly student and financial records against receipts and payment slips using COUNTIF and lookup formulas, flagging ~20% with duplicates, name mismatches, or amount errors and compiling findings into pivot tables and Word reports for supervisory investigation.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-slate-100 dark:border-slate-800 flex flex-wrap gap-1.5">
+                        <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">300+ Records/Wk</span>
+                        <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">COUNTIF &amp; Lookups</span>
+                        <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">~20% Flagged</span>
+                        <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Audit Reporting</span>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- 4. CORE SKILLS & TECHNICAL STACK -->
+        <section id="skills" class="py-16 md:py-24 border-b border-slate-200/80 dark:border-slate-800/80 scroll-mt-16">
+            <div class="mb-10">
+                <span class="font-mono text-xs font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Domain Capabilities &amp; Tooling</span>
+                <h2 class="text-2xl sm:text-3xl font-bold text-navy-900 dark:text-white mt-1">
+                    Core Skills &amp; Technical Stack
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Domain Card 1 -->
+                <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs">
+                    <h3 class="text-lg font-bold text-navy-900 dark:text-white mb-4 flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-emerald-600"></span>
+                        AI Evaluation &amp; Quality Assurance
+                    </h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="font-mono text-xs px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200">Side-by-Side (SxS) Model Comparison (ChatGPT, Gemini, Claude)</span>
+                        <span class="font-mono text-xs px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200">Instruction-Following Audits</span>
+                        <span class="font-mono text-xs px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200">Hallucination &amp; Factual Grounding Checks</span>
+                        <span class="font-mono text-xs px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200">Source-vs-Claim Verification</span>
+                        <span class="font-mono text-xs px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200">Edge-Case Testing</span>
+                        <span class="font-mono text-xs px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200">Failure-Mode Diagnosis</span>
+                        <span class="font-mono text-xs px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200">Constructive Reviewer Feedback</span>
+                    </div>
+                </div>
+
+                <!-- Domain Card 2 -->
+                <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs">
+                    <h3 class="text-lg font-bold text-navy-900 dark:text-white mb-4 flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-emerald-600"></span>
+                        Rubric &amp; Prompt Design
+                    </h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="font-mono text-xs px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200">Objective Evaluation Criteria &amp; Scoring Rubrics</span>
+                        <span class="font-mono text-xs px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200">Multi-Step Task Design with Clear Constraints</span>
+                        <span class="font-mono text-xs px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200">Contrastive Error &amp; Edge-Case Examples</span>
+                    </div>
+                </div>
+
+                <!-- Domain Card 3 -->
+                <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs">
+                    <h3 class="text-lg font-bold text-navy-900 dark:text-white mb-4 flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-emerald-600"></span>
+                        Multimodal &amp; Computer-Use Workflows
+                    </h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="font-mono text-xs px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200">Narrated Desktop Trajectories (macOS 15+ &amp; Windows)</span>
+                        <span class="font-mono text-xs px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200">UI Action &amp; Decision Logic Narration</span>
+                        <span class="font-mono text-xs px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200">Data Lineage Verification</span>
+                        <span class="font-mono text-xs px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200">PII Removal</span>
+                    </div>
+                </div>
+
+                <!-- Domain Card 4 -->
+                <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs">
+                    <h3 class="text-lg font-bold text-navy-900 dark:text-white mb-4 flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-emerald-600"></span>
+                        Spreadsheets, Data &amp; Operations
+                    </h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="font-mono text-xs px-3 py-1.5 rounded-lg bg-emerald-50/80 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 border border-emerald-200/60 dark:border-emerald-800/50">Excel, Google Sheets, Apple Numbers</span>
+                        <span class="font-mono text-xs px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200">XLOOKUP, INDEX-MATCH, VLOOKUP, IF, COUNTIF, SUMIFS</span>
+                        <span class="font-mono text-xs px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200">Pivot Tables &amp; Charts</span>
+                        <span class="font-mono text-xs px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200">Data Cleaning, Variance &amp; Reconciliation Checks</span>
+                        <span class="font-mono text-xs px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200">Statistical Sampling</span>
+                        <span class="font-mono text-xs px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200">Python (pandas), SQL, R</span>
+                        <span class="font-mono text-xs px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200">Tableau &amp; Power BI</span>
+                        <span class="font-mono text-xs px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200">Microsoft Word (Styles, Cross-References, Track Changes)</span>
+                        <span class="font-mono text-xs px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200">Zendesk &amp; Salesforce Service Cloud</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. EXPERIENCE & EDUCATION TIMELINE -->
+        <section id="experience" class="py-16 md:py-24 scroll-mt-16">
+            <div class="mb-12">
+                <span class="font-mono text-xs font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Career &amp; Academic Track Record</span>
+                <h2 class="text-2xl sm:text-3xl font-bold text-navy-900 dark:text-white mt-1">
+                    Experience &amp; Education Timeline
+                </h2>
+            </div>
+
+            <div class="relative border-l-2 border-slate-200 dark:border-slate-800 ml-3 sm:ml-4 space-y-10">
+                <!-- Role 1 -->
+                <div class="relative pl-7 sm:pl-9">
+                    <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-emerald-600 ring-4 ring-slate-50 dark:ring-slate-950"></span>
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-2">
+                        <h3 class="text-lg font-bold text-navy-900 dark:text-white">
+                            Multimodal AI Task Author &amp; Technical Workflow Specialist
+                        </h3>
+                        <span class="font-mono text-xs font-semibold px-2.5 py-1 rounded-md bg-emerald-50 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-400 self-start sm:self-auto">
+                            Oct 2026 &ndash; Present
+                        </span>
+                    </div>
+                    <p class="font-mono text-xs font-medium text-slate-500 dark:text-slate-400 mb-3">
+                        Mercor (Remote)
+                    </p>
+                    <ul class="space-y-1.5 text-sm text-slate-600 dark:text-slate-300 list-disc list-inside">
+                        <li>Author end-to-end, narrated multi-application desktop workflows on macOS and Windows for computer-use agents and multimodal models.</li>
+                        <li>Build realistic spreadsheet and data tasks in Excel, Numbers, and Google Sheets using XLOOKUP, INDEX-MATCH, pivot tables, and conditional formulas verified against underlying source data.</li>
+                        <li>Write objective grading rubrics, acceptance criteria, and deliberate failure/boundary cases across spreadsheet logic, web/DOM elements, Python/SQL tasks, and structured documents while enforcing strict PII removal.</li>
+                    </ul>
+                </div>
+
+                <!-- Role 2 -->
+                <div class="relative pl-7 sm:pl-9">
+                    <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-navy-900 dark:bg-slate-600 ring-4 ring-slate-50 dark:ring-slate-950"></span>
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-2">
+                        <h3 class="text-lg font-bold text-navy-900 dark:text-white">
+                            Independent Financial Markets Analyst &amp; Trader
+                        </h3>
+                        <span class="font-mono text-xs font-semibold px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 self-start sm:self-auto">
+                            2023 &ndash; Present
+                        </span>
+                    </div>
+                    <p class="font-mono text-xs font-medium text-slate-500 dark:text-slate-400 mb-3">
+                        Self-Directed • Lagos, Nigeria
+                    </p>
+                    <ul class="space-y-1.5 text-sm text-slate-600 dark:text-slate-300 list-disc list-inside">
+                        <li>Back-tested 100 trade setups in Excel with pivot tables and charts segmented by setup, session, and rule compliance&mdash;lifting strategy win rate from 25% to 35% at ~1:6 risk-to-reward across two net-profitable phases.</li>
+                        <li>Query and inspect exported trade datasets using Python and SQL, tracking win rate, drawdown, and R:R in Tableau and Power BI dashboards.</li>
+                        <li>Evaluate AI-generated market commentary from ChatGPT, Gemini, and Claude against defined pass/fail rules for accuracy, rule adherence, and reasoning clarity.</li>
+                    </ul>
+                </div>
+
+                <!-- Role 3 -->
+                <div class="relative pl-7 sm:pl-9">
+                    <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-navy-900 dark:bg-slate-600 ring-4 ring-slate-50 dark:ring-slate-950"></span>
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-2">
+                        <h3 class="text-lg font-bold text-navy-900 dark:text-white">
+                            Travel Agent &amp; Sales Representative
+                        </h3>
+                        <span class="font-mono text-xs font-semibold px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 self-start sm:self-auto">
+                            Mar 2025 &ndash; Sep 2025
+                        </span>
+                    </div>
+                    <p class="font-mono text-xs font-medium text-slate-500 dark:text-slate-400 mb-3">
+                        Dreamport • Nigeria
+                    </p>
+                    <ul class="space-y-1.5 text-sm text-slate-600 dark:text-slate-300 list-disc list-inside">
+                        <li>Handled up to 100 customer calls/day and processed ~20 bookings/week, managing changes, cancellations, and refunds by accurately applying airline and agency policy rules.</li>
+                        <li>Maintained auditable booking notes and support tickets in Zendesk and Salesforce Service Cloud, escalating complex exceptions with clear documentation.</li>
+                    </ul>
+                </div>
+
+                <!-- Role 4 -->
+                <div class="relative pl-7 sm:pl-9">
+                    <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-navy-900 dark:bg-slate-600 ring-4 ring-slate-50 dark:ring-slate-950"></span>
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-2">
+                        <h3 class="text-lg font-bold text-navy-900 dark:text-white">
+                            Administrative Assistant, Bursary Department
+                        </h3>
+                        <span class="font-mono text-xs font-semibold px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 self-start sm:self-auto">
+                            Mar 2024 &ndash; Feb 2025
+                        </span>
+                    </div>
+                    <p class="font-mono text-xs font-medium text-slate-500 dark:text-slate-400 mb-3">
+                        NYSC Nigeria
+                    </p>
+                    <ul class="space-y-1.5 text-sm text-slate-600 dark:text-slate-300 list-disc list-inside">
+                        <li>Processed and reconciled 300+ weekly student and financial records in Excel against source receipts using COUNTIF and lookup formulas, detecting duplicates, name mismatches, and amount errors in ~20% of records reviewed.</li>
+                        <li>Compiled recurring discrepancy patterns into pivot tables and structured Word audit reports for supervisory investigation.</li>
+                    </ul>
+                </div>
+
+                <!-- Education -->
+                <div class="relative pl-7 sm:pl-9">
+                    <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-emerald-600/80 ring-4 ring-slate-50 dark:ring-slate-950"></span>
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-2">
+                        <h3 class="text-lg font-bold text-navy-900 dark:text-white">
+                            B.Sc. Accounting
+                        </h3>
+                        <span class="font-mono text-xs font-semibold px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 self-start sm:self-auto">
+                            2018 &ndash; 2023
+                        </span>
+                    </div>
+                    <p class="font-mono text-xs font-medium text-slate-500 dark:text-slate-400">
+                        Babcock University, Ogun State, Nigeria • Native English Speaker
+                    </p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 6. FOOTER & CONTACT BAR -->
+    <footer id="contact" class="bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 mt-12">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 pb-8 border-b border-slate-200 dark:border-slate-800">
+                <div>
+                    <h2 class="text-xl font-bold text-navy-900 dark:text-white">Ready for Remote AI Evaluation &amp; Data Workflows</h2>
+                    <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">
+                        Available 30+ hours/week asynchronously across macOS 15+ and Windows environments.
+                    </p>
+                </div>
+                <div class="flex flex-wrap items-center gap-3">
+                    <button onclick="copyEmail()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-navy-900 hover:bg-slate-800 dark:bg-emerald-600 dark:hover:bg-emerald-500 text-white font-mono text-xs font-medium cursor-pointer">
+                        <span>koyeshobayo9@gmail.com</span>
+                    </button>
+                    <a href="https://linkedin.com/in/adekoyejo-shobayo-33875423b" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-navy-900 dark:text-white font-mono text-xs font-medium">
+                        <span>LinkedIn &nearr;</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-slate-500 dark:text-slate-400">
+                <div class="flex items-center gap-4">
+                    <span>&copy; 2026 Adekoyejo Shobayo</span>
+                    <span>&bull;</span>
+                    <span class="inline-flex items-center gap-1.5">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                        Lagos, Nigeria (UTC+1)
+                    </span>
+                </div>
+                <div>
+                    Built for GitHub Pages
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Interactive Logic -->
+    <script>
+        // 1. Dark/Light Theme Toggle (Defaults to Light Mode unless user previously selected Dark)
+        const htmlEl = document.documentElement;
+        const themeToggleBtn = document.getElementById('theme-toggle');
+
+        if (localStorage.getItem('theme') === 'dark') {
+            htmlEl.classList.add('dark');
+        } else {
+            htmlEl.classList.remove('dark');
+        }
+
+        themeToggleBtn.addEventListener('click', () => {
+            htmlEl.classList.toggle('dark');
+            const isDark = htmlEl.classList.contains('dark');
+            localStorage.setItem('theme', isDark ? 'dark' : 'light');
+        });
+
+        // 2. Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        function closeMobileMenu() {
+            mobileMenu.classList.add('hidden');
+        }
+
+        // 3. Copy Email to Clipboard + Toast Feedback
+        function copyEmail() {
+            const email = 'koyeshobayo9@gmail.com';
+            const tempInput = document.createElement('input');
+            tempInput.value = email;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+
+            showToast('Copied koyeshobayo9@gmail.com to clipboard');
+        }
+
+        let toastTimeout;
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toast-message');
+            toastMsg.textContent = message;
+
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.remove('translate-y-0', 'opacity-100');
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+        }
+
+        // 4. Interactive Rubric & Ground-Truth Audit Viewer Switcher
+        function switchRubric(version) {
+            const panelA = document.getElementById('rubric-panel-a');
+            const panelB = document.getElementById('rubric-panel-b');
+            const btnA = document.getElementById('rubric-btn-a');
+            const btnB = document.getElementById('rubric-btn-b');
+
+            const activeClasses = ['bg-white', 'dark:bg-slate-800', 'text-navy-900', 'dark:text-white', 'shadow-xs'];
+            const inactiveClasses = ['text-slate-600', 'dark:text-slate-400', 'hover:text-navy-900', 'dark:hover:text-white'];
+
+            if (version === 'A') {
+                panelA.classList.remove('hidden');
+                panelB.classList.add('hidden');
+                btnA.classList.add(...activeClasses);
+                btnA.classList.remove(...inactiveClasses);
+                btnB.classList.remove(...activeClasses);
+                btnB.classList.add(...inactiveClasses);
+            } else {
+                panelB.classList.remove('hidden');
+                panelA.classList.add('hidden');
+                btnB.classList.add(...activeClasses);
+                btnB.classList.remove(...inactiveClasses);
+                btnA.classList.remove(...activeClasses);
+                btnA.classList.add(...inactiveClasses);
+            }
+        }
+
+        // 5. Case Studies Category Filter
+        function filterProjects(category) {
+            const cards = document.querySelectorAll('.project-card');
+            const buttons = document.querySelectorAll('.filter-btn');
+
+            buttons.forEach(btn => {
+                if (btn.dataset.filter === category) {
+                    btn.className = 'filter-btn px-3.5 py-1.5 rounded-full text-xs font-mono font-semibold bg-navy-900 text-white dark:bg-emerald-600 dark:text-white cursor-pointer';
+                } else {
+                    btn.className = 'filter-btn px-3.5 py-1.5 rounded-full text-xs font-mono font-semibold bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-slate-300 cursor-pointer';
+                }
+            });
+
+            cards.forEach(card => {
+                if (category === 'all' || card.dataset.category === category) {
+                    card.classList.remove('hidden');
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+        }
+    </script>
+</body>
+</html>
